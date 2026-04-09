@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your Business Partner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">FYBP</div>
+        <div>
+          <p class="small">Find Your</p>
+          <h1>Business Partner</h1>
+        </div>
+      </div>
+      <nav>
+        <button class="ghost" data-step="onboarding">Onboarding</button>
+        <button class="ghost" data-step="matches">Matches</button>
+        <button class="ghost" data-step="explore">Explore</button>
+        <button class="ghost" data-step="dashboard">Dashboard</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Build Together, Grow Faster</p>
+          <h2>Find serious partners for startups, freelancing, YouTube, and online ideas.</h2>
+          <p class="lead">Complete smart onboarding, get AI-compatible matches, and start collaborating in minutes.</p>
+          <div class="hero-actions">
+            <button id="startOnboarding" class="primary">Start Onboarding</button>
+            <button id="viewExplore" class="secondary">Explore Profiles</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="mini-header"><span>💡 Match Summary</span></div>
+          <div class="card-grid">
+            <div><span>🎯 Focus</span><strong>Startup & Content</strong></div>
+            <div><span>⏱️ Availability</span><strong>3-5 hrs/day</strong></div>
+            <div><span>✨ Personality</span><strong>Leader + Creative</strong></div>
+            <div><span>📌 Commitment</span><strong>Highly Committed</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="authPanel">
+        <div class="section-head"><div><p class="eyebrow">Authentication</p><h3>Sign in to save your profile and matches</h3></div><span class="pill">Secure login</span></div>
+        <div class="auth-grid">
+          <form id="registerForm" class="auth-form">
+            <h4>Create account</h4>
+            <label>Name<input id="registerName" required /></label>
+            <label>Email<input id="registerEmail" type="email" required /></label>
+            <label>Password<input id="registerPassword" type="password" required /></label>
+            <button type="submit" class="primary">Register</button>
+            <p class="small">Already have an account? Use login below.</p>
+          </form>
+          <form id="loginForm" class="auth-form">
+            <h4>Sign in</h4>
+            <label>Email<input id="loginEmail" type="email" required /></label>
+            <label>Password<input id="loginPassword" type="password" required /></label>
+            <button type="submit" class="primary">Login</button>
+            <p id="authStatus" class="small"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" id="onboardingPanel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Smart User Onboarding</p>
+            <h3>Tell us about your goals and we’ll find your ideal partner</h3>
+          </div>
+          <span class="pill">3 min survey</span>
+        </div>
+
+        <form id="onboardingForm" class="onboarding-grid">
+          <label>What do you want to build?
+            <select id="goalProject" required>
+              <option value="YouTube">YouTube Channel</option>
+              <option value="Startup">Startup</option>
+              <option value="Freelancing">Freelancing</option>
+              <option value="Online Business">Online Business</option>
+              <option value="Study Partner">Study Partner</option>
+            </select>
+          </label>
+          <label>Main goal?
+            <select id="mainGoal" required>
+              <option value="Earn money">Earn money</option>
+              <option value="Build audience">Build audience</option>
+              <option value="Learn skills">Learn skills</option>
+              <option value="Start company">Start company</option>
+            </select>
+          </label>
+          <label>How serious are you?
+            <select id="seriousness" required>
+              <option value="Casual">Casual</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Highly committed">Highly committed</option>
+            </select>
+          </label>
+          <label>Hours per day?
+            <select id="hoursPerDay" required>
+              <option value="1-2">1-2</option>
+              <option value="3-4">3-4</option>
+              <option value="5+">5+</option>
+            </select>
+          </label>
+          <label>Skills you have <small>(comma separated)</small>
+            <input id="skillsHave" placeholder="Marketing, Design, Python" required />
+          </label>
+          <label>Skills you're looking for
+            <input id="skillsNeed" placeholder="Video Editing, Backend" required />
+          </label>
+          <label>Preferred region
+            <select id="region">
+              <option value="Global">Global</option>
+              <option value="North America">North America</option>
+              <option value="Europe">Europe</option>
+              <option value="Asia">Asia</option>
+            </select>
+          </label>
+          <label>Collaboration timeframe
+            <select id="timeline">
+              <option value="Short-term">Short-term</option>
+              <option value="Long-term">Long-term</option>
+            </select>
+          </label>
+          <label>Personality type
+            <select id="personality">
+              <option value="Leader">Leader</option>
+              <option value="Planner">Planner</option>
+              <option value="Executor">Executor</option>
+              <option value="Creative">Creative thinker</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Generate My Matches</button>
+        </form>
+
+        <div id="matchResult" class="match-result hidden">
+          <div class="result-head">
+            <div>
+              <h4>Top compatible partners</h4>
+              <p>Based on your profile, we found these top matches.</p>
+            </div>
+            <span class="pill success">Compatibility score: <strong id="compatScore">0%</strong></span>
+          </div>
+          <div id="matchCards" class="cards"></div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="matchesPanel">
+        <div class="section-head"><div><p class="eyebrow">Smart Matching</p><h3>Your best partner matches</h3></div></div>
+        <div id="staticMatches" class="cards"></div>
+      </section>
+
+      <section class="panel hidden" id="explorePanel">
+        <div class="section-head"><div><p class="eyebrow">Explore Mode</p><h3>Browse active collaboration profiles</h3></div></div>
+        <div class="chips-row">
+          <button class="chip active" data-category="All">All</button>
+          <button class="chip" data-category="YouTube">YouTube creators</button>
+          <button class="chip" data-category="Startup">Startup founders</button>
+          <button class="chip" data-category="Freelancer">Freelancers</button>
+          <button class="chip" data-category="Student">Students</button>
+        </div>
+        <div id="exploreCards" class="cards"></div>
+      </section>
+
+      <section class="panel hidden" id="dashboardPanel">
+        <div class="section-head"><div><p class="eyebrow">Dashboard</p><h3>Your collaboration workspace</h3></div></div>
+        <div class="dash-grid">
+          <article class="dash-card"><h4>My Matches</h4><p id="dashMatches">3 live matches</p></article>
+          <article class="dash-card"><h4>My Projects</h4><p>2 active projects</p></article>
+          <article class="dash-card"><h4>Messages</h4><p>5 new messages</p></article>
+          <article class="dash-card"><h4>Partner Requests</h4><p>2 pending requests</p></article>
+          <article class="dash-card"><h4>My Goals</h4><p>Launch MVP in 45 days</p></article>
+        </div>
+      </section>
+
+      <section class="panel" id="chatPanel">
+        <div class="section-head"><div><p class="eyebrow">Chat & Collaboration</p><h3>Direct & group collaboration</h3></div></div>
+        <div class="chat-layout">
+          <div class="chat-list">
+            <h5>Chats</h5>
+            <button class="chat-item active">Team Growth</button>
+            <button class="chat-item">Startup Crew</button>
+            <button class="chat-item">Design Sprint</button>
+          </div>
+          <div class="chat-box">
+            <div class="chat-top"><div><strong>Team Growth</strong><small>Voice call available</small></div><button class="ghost">Start voice call</button></div>
+            <div class="chat-history" id="chatHistory">
+              <div class="msg left"><span>Mina</span><p>Welcome! Let’s finalize the launch roadmap.</p></div>
+              <div class="msg right"><span>You</span><p>Yes! Targeting soft launch in 30 days.</p></div>
+            </div>
+            <form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Type your message..." /><button class="primary">Send</button></form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
